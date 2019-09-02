@@ -88,6 +88,12 @@ API_BASE_URL="HOST:3030"
 
 *Remember to replace **HOST** with your machine address.*
 
+After changing files make sure to rebuild the project:
+
+```
+yarn build
+```
+
 Run frontend:
 ```
 docker-compose down -v
