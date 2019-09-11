@@ -19,6 +19,26 @@ At the end file should look like this:
 }
 ```
 
+Start backend:
+
+```
+npm run start-test-backend
+```
+
+After you run make sure it's accessible. Open browser and go to URL: `HOST:3030`, you should receive following response:
+
+```
+Cannot GET /
+```
+
+Which means the server is running. If you get other message / browser error / timeout this means that you're using wrong `HOST`. Try to find out where your backend is running and use correct `HOST`.
+
+Deploy demo:
+
+```
+npm run start
+```
+
 ## Test everything together
 
 Run frontend and pass `OriginContractLookup` address from deploying demo.
