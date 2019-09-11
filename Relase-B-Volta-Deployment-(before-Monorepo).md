@@ -45,6 +45,47 @@ Deploy demo:
 npm run start
 ```
 
+## 2. [ew-origin-ui](https://github.com/energywebfoundation/ew-origin-ui)
+
+Install:
+```
+npm install
+```
+
+Now, depending if you run development version or build and distribute UI to a server change either `.env.dev` or `.env.prod`. **You most likely want to use development server if you're testing**.
+ 
+### Running UI Development Server
+
+Modify `API_BASE_URL` in **.env.dev** to be your backend API address. For example the line should look like:
+
+```
+API_BASE_URL="HOST:3030"
+```
+
+Now you can run development server which should be accessible on `HOST:3000` URL in your browser. This is command used to run development server:
+
+```
+npm run start
+```
+
+### Building UI 
+
+Modify `API_BASE_URL` in **.env.prod** to be your backend API address. For example the line should look like:
+
+```
+API_BASE_URL="HOST:3030"
+```
+
+Now you can build project:
+
+```
+npm run build
+```
+
+_Output files will land in `dist` directory, but the whole `ew-origin-ui` directory is required, because assets are placed outside of `dist` directory. This is a drawback of Release B, that we addressed with latest version of Origin when we moved to Monorepo._
+
+_In both cases remember to replace HOST with your machine address, for example `HOST:3030` should become `localhost:3030`_
+
 ## Test everything together
 
 Run frontend and pass `OriginContractLookup` address from deploying demo.
