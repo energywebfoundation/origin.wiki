@@ -2,6 +2,12 @@
 
 ## 1. [ew-utils-demo](https://github.com/energywebfoundation/ew-utils-demo)
 
+First, install:
+
+```
+npm install
+```
+
 In **connection-config.json** change `develop.web3` property to be:
 
 ```
