@@ -63,3 +63,10 @@ In this case:
 
 Additional note regarding `HOST`. When running locally it's usually `localhost` or `127.0.0.1`.
 
+
+***
+
+![](https://imgur.com/e8pfC4u.png)
+
+![](https://imgur.com/ZcDeZCR.png)
+
