@@ -55,3 +55,5 @@ In this case:
 - *HOST* is: `http://<yourdomain.com>`
 - *ORIGIN_CONTRACT_LOOKUP_ADDRESS* is: `0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`
 
+Additional note regarding `HOST`. When running locally it's usually `localhost` or `127.0.0.1`.
+
