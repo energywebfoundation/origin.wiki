@@ -118,6 +118,46 @@ In this case:
 - *HOST* is: `http://<yourdomain.com>`
 - *ORIGIN_CONTRACT_LOOKUP_ADDRESS* is: `0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`
 
+## 4. Solar simulator
+
+Edit `config/config.json` and configure:
+- `ASSET_CONTRACT_LOOKUP_ADDRESS` - this is `AddressContractLookup` smart-contract address, you can get it via output of Origin deployment script ("info: Asset Contract Deployed: X", where X is the address you need)
+- `WEB3_URL` - by default configured to local Ganache instance (`http://localhost:8545`), if you've deployed Origin to Volta, use: `https://volta-rpc.energyweb.org`
+- `ENERGY_API_BASE_URL` - the address on which simulation process is running, by default locally it's `http://localhost:3031`, in Docker it's `http://simulation:3031`
+
+Here, we have 2 services to start: simulation and consumer. Consumer has to be able to access simulation port. It sends HTTP requests to simulation. By default simulation is ran on 3031 port.
+
+Start simulation:
+```
+run:simulator:server
+```
+
+Start consumer:
+```
+yarn run:simulator:consumer
+```
+
+## 5. Event listener
+
+Create a `.env.dev` file in the root of the package with the following contents:
+
+**.env.dev**
+```
+MODE="development"
+UI_BASE_URL="http://localhost:3000"
+API_BASE_URL="http://localhost:3030"
+WEB3="http://localhost:8545"
+MANDRILL_API_KEY="REPLACE_WITH_YOUR_API_KEY"
+EMAIL_FROM="origin-no-reply@energyweb.org"
+EMAIL_REPLY_TO="reply-to@energyweb.org"
+```
+
+Start:
+
+```
+yarn run:event-listener
+```
+
 ## Remark on updating Docker containers
 
 If you have already started docker container and then modify `src` files of any package then you might need to rebuild them and recreate Docker volumes to have updated docker container. In this case run:
