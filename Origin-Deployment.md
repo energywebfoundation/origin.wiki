@@ -33,6 +33,17 @@ yarn
 yarn build
 ```
 
+## 0. Preparation
+Create a `.env` file in the root of the monorepo and set all the necessary variables.
+
+You can find an example here: [.env.example](https://github.com/energywebfoundation/origin/blob/master/.env.example)
+
+1. Set `WEB3` to the Web3.js provider URL (RPC Server).
+2. Set `BACKEND_URL` to **HOST:3030**.
+3. We will fill `ASSET_CONTRACT_LOOKUP_ADDRESS` and `MARKET_CONTRACT_ADDRESS` later to reflect contract addresses from **Step 2. Demo - contracts deployment**
+
+*where **HOST** is for example `http://localhost` or `http://<yourdomain.com>`, or some other address of your machine.*
+
 ## 1. Backend
 
 ```
@@ -41,58 +52,14 @@ yarn run:backend
 
 From now on API should be running on following address: **HOST:3030**
 
-*where **HOST** is for example `http://localhost` or `http://<yourdomain.com>`, or some other address of your machine.*
-
 ## 2. Demo - contracts deployment
-
-Make sure to set backend API URL in demo. Edit **src/config.ts**:
-
-```
-export const CONFIG = {
-    API_BASE_URL: 'HOST:3030'
-};
-```
-
-Make sure to replace `HOST` value with your machine address.
-
-Then, make sure to set correct RPC. For example, if you want to deploy contracts to Volta (recommended), edit **connection-config.json** and change `develop.web3` property to be:
-
-```
-https://volta-rpc.energyweb.org
-```
-
-At the end the file should look like this:
-```
-{
-    "develop": {
-        "web3": "https://volta-rpc.energyweb.org",
-        "deployKey": "d9066ff9f753a1898709b568119055660a77d9aae4d7a4ad677b8fb3d2a571e5"
-    }
-}
-```
 
 Deploy contracts:
 ```
 yarn run:demo
 ```
 
-Please make sure to get `OriginContractLookup` address produced by `docker-compose run demo npm run start` command. We will need this address to run frontend.
-
 ## 3. Frontend
-
-Modify `API_BASE_URL` in **.env.prod** to be your backend API address. For example the line should look like:
-
-```
-API_BASE_URL="HOST:3030"
-```
-
-*Remember to replace **HOST** with your machine address.*
-
-After changing files make sure to rebuild the project:
-
-```
-yarn build
-```
 
 Run frontend:
 ```
@@ -104,26 +71,21 @@ Now you should be able to access frontend on URL: **HOST**
 
 ## Test everything together
 
-Having frontend deployed and `OriginContractLookup` address from deploying demo we need to combine these two together.
+Having frontend deployed and `MarketContractLookup` address from deploying demo we need to combine these two together.
 
 First, **make sure you have correct RPC set in MetaMask**. For example, if you deployed contracts to Volta, in MetaMask add and use RPC: `https://volta-rpc.energyweb.org`.
 
-Now, in your browser open following URL: **HOST/ORIGIN_CONTRACT_LOOKUP_ADDRESS**.
+Now, in your browser open following URL: **HOST/MARKET_CONTRACT_LOOKUP_ADDRESS**.
 
-*where **HOST** is your machine address and **ORIGIN_CONTRACT_LOOKUP_ADDRESS** is address you have from deploying demo*
+*where **HOST** is your machine address and **MARKET_CONTRACT_LOOKUP_ADDRESS** is address you have from deploying demo*
 
 Final URL you access should look like this: `http://<yourdomain.com>/0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`.
 
 In this case:
 - *HOST* is: `http://<yourdomain.com>`
-- *ORIGIN_CONTRACT_LOOKUP_ADDRESS* is: `0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`
+- *MARKET_CONTRACT_LOOKUP_ADDRESS* is: `0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`
 
 ## 4. Solar simulator
-
-Edit `config/config.json` and configure:
-- `ASSET_CONTRACT_LOOKUP_ADDRESS` - this is `AddressContractLookup` smart-contract address, you can get it via output of Origin deployment script ("info: Asset Contract Deployed: X", where X is the address you need)
-- `WEB3_URL` - by default configured to local Ganache instance (`http://localhost:8545`), if you've deployed Origin to Volta, use: `https://volta-rpc.energyweb.org`
-- `ENERGY_API_BASE_URL` - the address on which simulation process is running, by default locally it's `http://localhost:3031`, in Docker it's `http://simulation:3031`
 
 Here, we have 2 services to start: simulation and consumer. Consumer has to be able to access simulation port. It sends HTTP requests to simulation. By default simulation is ran on 3031 port.
 
@@ -139,18 +101,7 @@ yarn run:simulator:consumer
 
 ## 5. Event listener
 
-Create a `.env.dev` file in the root of the package with the following contents:
-
-**.env.dev**
-```
-MODE="development"
-UI_BASE_URL="http://localhost:3000"
-API_BASE_URL="http://localhost:3030"
-WEB3="http://localhost:8545"
-MANDRILL_API_KEY="REPLACE_WITH_YOUR_API_KEY"
-EMAIL_FROM="origin-no-reply@energyweb.org"
-EMAIL_REPLY_TO="reply-to@energyweb.org"
-```
+Set the optional variables from [.env.example](https://github.com/energywebfoundation/origin/blob/master/.env.example) to your `.env` file.
 
 Start:
 
