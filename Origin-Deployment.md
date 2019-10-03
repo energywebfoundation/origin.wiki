@@ -89,6 +89,8 @@ In this case:
 
 Here, we have 2 services to start: simulation and consumer. Consumer has to be able to access simulation port. It sends HTTP requests to simulation. By default simulation is ran on 3031 port.
 
+Set `ENERGY_API_BASE_URL="http://localhost:3031"` in `.env`.
+
 Start simulation:
 ```
 run:simulator:server
