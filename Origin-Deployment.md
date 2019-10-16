@@ -75,15 +75,7 @@ Having frontend deployed and `MarketContractLookup` address from deploying demo 
 
 First, **make sure you have correct RPC set in MetaMask**. For example, if you deployed contracts to Volta, in MetaMask add and use RPC: `https://volta-rpc.energyweb.org`.
 
-Now, in your browser open following URL: **HOST/MARKET_CONTRACT_LOOKUP_ADDRESS**.
-
-*where **HOST** is your machine address and **MARKET_CONTRACT_LOOKUP_ADDRESS** is address you have from deploying demo*
-
-Final URL you access should look like this: `http://<yourdomain.com>/0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`.
-
-In this case:
-- *HOST* is: `http://<yourdomain.com>`
-- *MARKET_CONTRACT_LOOKUP_ADDRESS* is: `0x3AF7D443E6C68d2c6bde2DdE11820137Ce1377Ed`
+Now, in your browser open your domain URL: `http://<yourdomain.com>`.
 
 ## 4. Solar simulator
 
