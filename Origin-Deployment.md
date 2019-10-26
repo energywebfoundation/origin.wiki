@@ -79,9 +79,9 @@ Now you should be able to access frontend on URL: **HOST**
 
 ## Test everything together
 
-Having frontend deployed and `MarketContractLookup` address from deploying demo we need to combine these two together.
+Having frontend service started and contracts deployed we can test the application.
 
-First, **make sure you have correct RPC set in MetaMask**. For example, if you deployed contracts to Volta, in MetaMask add and use RPC: `https://volta-rpc.energyweb.org`.
+First, **make sure you have correct RPC set in MetaMask**. For example, if you deployed contracts to Volta, in MetaMask add and use RPC: `https://volta-rpc.energyweb.org`. If you've used `http://localhost:8545`, use `http://localhost:8545` in MetaMask and so on.
 
 Now, in your browser open your domain URL: `http://<yourdomain.com>`.
 
