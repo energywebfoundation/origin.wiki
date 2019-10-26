@@ -44,7 +44,15 @@ You can find an example here: [.env.example](https://github.com/energywebfoundat
 
 *where **HOST** is for example `http://localhost` or `http://<yourdomain.com>`, or some other address of your machine.*
 
-## 1. Backend
+## 1. Blockchain (aka WEB3, RPC)
+
+If you plan to use `localhost:8545` or any local blockchain (instead of Volta RPC or production chain), please make sure to start it first:
+
+```
+yarn run:ganache
+```
+
+## 2. Backend
 
 ```
 yarn run:backend
@@ -52,14 +60,14 @@ yarn run:backend
 
 From now on API should be running on following address: **HOST:3030**
 
-## 2. Demo - contracts deployment
+## 3. Demo - contracts deployment
 
 Deploy contracts:
 ```
 yarn run:demo
 ```
 
-## 3. Frontend
+## 4. Frontend
 
 Run frontend:
 ```
@@ -77,7 +85,7 @@ First, **make sure you have correct RPC set in MetaMask**. For example, if you d
 
 Now, in your browser open your domain URL: `http://<yourdomain.com>`.
 
-## 4. Solar simulator
+## 5. Solar simulator
 
 Here, we have 2 services to start: simulation and consumer. Consumer has to be able to access simulation port. It sends HTTP requests to simulation. By default simulation is ran on 3031 port.
 
@@ -93,7 +101,7 @@ Start consumer:
 yarn run:simulator:consumer
 ```
 
-## 5. Event listener
+## 6. Event listener
 
 Set the optional variables from [.env.example](https://github.com/energywebfoundation/origin/blob/master/.env.example) to your `.env` file.
 
