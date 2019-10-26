@@ -40,7 +40,6 @@ You can find an example here: [.env.example](https://github.com/energywebfoundat
 
 1. Set `WEB3` to the Web3.js provider URL (RPC Server).
 2. Set `BACKEND_URL` to **HOST:3030**.
-3. We will fill `ASSET_CONTRACT_LOOKUP_ADDRESS` and `MARKET_CONTRACT_ADDRESS` later to reflect contract addresses from **Step 2. Demo - contracts deployment**
 
 *where **HOST** is for example `http://localhost` or `http://<yourdomain.com>`, or some other address of your machine.*
 
