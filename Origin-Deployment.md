@@ -28,7 +28,7 @@ To use UI you also need [MetaMask](https://metamask.io) installed.
 ## Clone and install the repository
 
 ```
-git clone https://github.com/energywebfoundation/ewf-monorepo.git
+git clone https://github.com/energywebfoundation/origin.git
 yarn
 yarn build
 ```
