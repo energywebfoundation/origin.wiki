@@ -16,7 +16,7 @@ _Currently this corresponds to AWS `t2.medium` instance._
 Please make sure you have installed:
 - Git
 - Python 2
-- NodeJS 10, NPM
+- NodeJS 12, NPM
 - Yarn
 - Docker
 - Docker Compose
