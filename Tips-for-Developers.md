@@ -1,4 +1,4 @@
-# Development setup
+# Tips for Developers
 
 ## ESLint config for Visual Studio Code
 
