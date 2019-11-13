@@ -110,6 +110,12 @@ Start:
 yarn run:event-listener
 ```
 
+7. Market matcher
+
+```
+yarn run:matcher
+```
+
 ## Remark on updating Docker containers
 
 If you have already started docker container and then modify `src` files of any package then you might need to rebuild them and recreate Docker volumes to have updated docker container. In this case run:
