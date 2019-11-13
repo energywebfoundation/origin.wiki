@@ -110,7 +110,7 @@ Start:
 yarn run:event-listener
 ```
 
-7. Market matcher
+## 7. Market matcher
 
 ```
 yarn run:matcher
