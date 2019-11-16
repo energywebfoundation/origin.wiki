@@ -128,6 +128,11 @@ git clone git@github.com:energywebfoundation/origin.git
 mv docker-compose.yml docker-compose.old.yml
 mv docker-compose.collective.yml docker-compose.yml
 yarn
+```
+
+Copy `.env.example` to `.env` and set `ORM_DATABASE_DOCKER=TRUE`.
+
+```
 yarn build
 yarn run:ganache # Skip if using other chain, but change .env WEB3 property
 TAG=canary ./origin-docker-run.sh
