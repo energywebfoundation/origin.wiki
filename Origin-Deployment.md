@@ -86,18 +86,11 @@ Now, in your browser open your domain URL: `http://<yourdomain.com>`.
 
 ## 5. Solar simulator
 
-Here, we have 2 services to start: simulation and consumer. Consumer has to be able to access simulation port. It sends HTTP requests to simulation. By default simulation is ran on 3031 port.
-
 Set `ENERGY_API_BASE_URL="http://localhost:3031"` in `.env`.
 
-Start simulation:
+Start simulator:
 ```
-run:simulator:server
-```
-
-Start consumer:
-```
-yarn run:simulator:consumer
+yarn run:simulator
 ```
 
 ## 6. Event listener
@@ -127,3 +120,16 @@ docker-compose build
 ```
 
 before running `docker-compose up` command.
+
+## Docker deployment [new flow]
+
+```
+git clone git@github.com:energywebfoundation/origin.git
+mv docker-compose.yml docker-compose.old.yml
+mv docker-compose.collective.yml docker-compose.yml
+yarn
+yarn build
+yarn run:ganache # Skip if using other chain, but change .env WEB3 property
+TAG=canary ./origin-docker-run.sh
+yarn run:demo
+```
