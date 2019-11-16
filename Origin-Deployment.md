@@ -132,9 +132,16 @@ yarn
 
 Copy `.env.example` to `.env` and set `ORM_DATABASE_DOCKER=TRUE`.
 
+If you want to use local Ganache network then start it, for example with command:
+
+```
+yarn run:ganache # Skip if using other chain, but change .env WEB3 property
+```
+
+When your WEB3 endpoint is up and running, run these commands:
+
 ```
 yarn build
-yarn run:ganache # Skip if using other chain, but change .env WEB3 property
 TAG=canary ./origin-docker-run.sh
 yarn run:demo
 ```
