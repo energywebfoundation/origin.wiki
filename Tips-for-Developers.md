@@ -62,3 +62,25 @@ Then `BACKEND_URL` should be:
 171.11.151.33:3030
 ```
 
+## Debug UI tests in VS Code
+
+Use breakpoints and take advantage of VS Code debugging experience.
+
+1. Open Debug pane
+2. Open launch.json by clicking settings icon in Debug pane (next to selected configuration)
+3. Add following configuration:
+```
+{
+    "type": "node",
+    "name": "Debug Jest Tests",
+    "request": "launch",
+    "program": "${workspaceFolder}/node_modules/jest/bin/jest",
+    "args": [
+        "--runInBand"
+    ],
+    "cwd": "${workspaceFolder}/packages/origin-ui",
+    "console": "integratedTerminal",
+    "internalConsoleOptions": "neverOpen",
+    "disableOptimisticBPs": true
+}
+```
