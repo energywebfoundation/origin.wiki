@@ -82,3 +82,5 @@ Use breakpoints and take advantage of VS Code debugging experience.
     "disableOptimisticBPs": true
 }
 ```
+4. Place breakpoints in UI code, for example, in tests
+5. Select newly added configuration in Debug pane and press start
