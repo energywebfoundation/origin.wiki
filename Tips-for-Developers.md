@@ -1,6 +1,6 @@
 # Tips for Developers
 
-## ESLint config for Visual Studio Code
+## 1. ESLint config for Visual Studio Code
 
 If you want to fix ESlint errors in Visual Studio Code change User/Workspace settings, by editing settings.json file. Add:
 
@@ -62,7 +62,7 @@ Then `BACKEND_URL` should be:
 171.11.151.33:3030
 ```
 
-## Debug UI tests in VS Code
+## 2. Debug UI tests in VS Code
 
 Use breakpoints and take advantage of VS Code debugging experience.
 
