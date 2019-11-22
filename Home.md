@@ -17,7 +17,7 @@ Please check out our [repository](https://github.com/energywebfoundation/origin)
 - [Old Release-B Deployment](https://github.com/energywebfoundation/origin/wiki/Relase-B-Volta-Deployment-(before-Monorepo))
 
 ### Using Origin
-- [User Roles](https://github.com/energywebfoundation/origin/wiki/User-Roles)
-
-### Developing with Origin
 - [Tips for Developers](https://github.com/energywebfoundation/origin/wiki/Tips-for-Developers)
+
+### Understanding Origin
+- [User Roles](https://github.com/energywebfoundation/origin/wiki/User-Roles)
