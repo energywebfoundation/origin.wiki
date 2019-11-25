@@ -27,4 +27,5 @@ Please check out our [repository](https://github.com/energywebfoundation/origin)
 - [Tips for Developers](https://github.com/energywebfoundation/origin/wiki/Tips-for-Developers)
 
 ### Understanding Origin
+- [Architecture](https://github.com/energywebfoundation/origin/wiki/Architecture)
 - [User Roles](https://github.com/energywebfoundation/origin/wiki/User-Roles)
