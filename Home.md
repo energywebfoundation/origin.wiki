@@ -1,4 +1,11 @@
-# Origin Wiki
+<h1 align="center">
+  <br>
+  <a href="https://www.energyweb.org/"><img src="https://www.energyweb.org/wp-content/uploads/2019/04/logo-brand.png" alt="EnergyWeb" width="150"></a>
+  <br>
+  EnergyWeb Origin
+  <br>
+  <br>
+</h1>
 
 Origin is a set of toolkits that together provide a system for the issuance and management of Energy Attribute Certificates (EACs). 
 
