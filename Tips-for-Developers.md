@@ -108,3 +108,13 @@ This means the structure of the commits has to follow the scheme:
 ## Retrospective versioning
 
 If for some reason you forgot to properly form your commits you can do that before the release but committing a change to a target package with proper commit message as mentioned above. An example can be found [here](https://github.com/energywebfoundation/origin/pull/321/commits/6cd6f3119c4a6d8e0c0f951e9740294e19135973)
+
+# 4. Travis build triggering
+
+Our canary release pipeline depends on receiving consecutive TRAVIS_BUILD_NUMBER so it can attach it to npm canary versions:
+
+`"publish:canary": "lerna publish --yes --skip-git --exact --cd-version=prerelease --pre-dist-tag canary --preid=alpha.$TRAVIS_BUILD_NUMBER"`
+
+If for some reason you build failed and you wish to re-trigger, please use "More options -> Trigger build" functionality on Travis
+
+![image](https://user-images.githubusercontent.com/5417665/69630224-13dd0700-104d-11ea-9144-f3f7f4c9ed27.png)
