@@ -109,7 +109,7 @@ This means the structure of the commits has to follow the scheme:
 
 If for some reason you forgot to properly form your commits you can do that before the release but committing a change to a target package with proper commit message as mentioned above. An example can be found [here](https://github.com/energywebfoundation/origin/pull/321/commits/6cd6f3119c4a6d8e0c0f951e9740294e19135973)
 
-# 4. Travis build triggering
+# 5. Travis build triggering
 
 Our canary release pipeline depends on receiving consecutive TRAVIS_BUILD_NUMBER so it can attach it to npm canary versions:
 
