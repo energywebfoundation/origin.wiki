@@ -88,3 +88,23 @@ Use breakpoints and take advantage of VS Code debugging experience.
 # 3. Move VSCode Terminal to the right
 
 https://stackoverflow.com/a/53352975/2166409
+
+# 4. SemVer versioning using lerna
+
+This repository is using SemVer based versioning sourced from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). 
+
+## Conventional Commits quick reference 
+
+This means the structure of the commits has to follow the scheme:
+- **fix(component): title + body with explanation** -> use when fixing a bug, this will result with packages getting version bump on `patch` level for e.g _1.0.0 -> 1.0.1_
+- **feat(component): title + body with explanation** -> use when adding a feature, this will result with packages getting version bump on `minor` level for e.g _1.0.0 -> 1.1.0_
+- **chore(component): title + body with explanation** -> use when refactoring, this will not result with package getting version bump
+- both fix and feat can contain "BREAKING CHANGE: explanation" in the body of the commit message (-m "title" -m "body") -> this will result with package getting version bump on `major` level for e.g _1.0.0 -> 2.0.0_
+
+## Checking the future versions using `lerna`
+
+`lerna version --conventional-commits` will print all version bumps according to commits since last release tag
+
+## Retrospective versioning
+
+If for some reason you forgot to properly form your commits you can do that before the release but committing a change to a target package with proper commit message as mentioned above. An example can be found [here](https://github.com/energywebfoundation/origin/pull/321/commits/6cd6f3119c4a6d8e0c0f951e9740294e19135973)
