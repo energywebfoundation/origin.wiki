@@ -118,3 +118,9 @@ Our canary release pipeline depends on receiving consecutive TRAVIS_BUILD_NUMBER
 If for some reason you build failed and you wish to re-trigger, please use "More options -> Trigger build" functionality on Travis
 
 ![image](https://user-images.githubusercontent.com/5417665/69630224-13dd0700-104d-11ea-9144-f3f7f4c9ed27.png)
+
+# 6. Run `test:contracts` when ports are taken
+
+```
+sudo kill -9 `sudo lsof -t -i:8546`; sudo kill -9 `sudo lsof -t -i:8547`; sudo kill -9 `sudo lsof -t -i:8548`; sudo kill -9 `sudo lsof -t -i:8549`; sudo kill -9 `sudo lsof -t -i:8550`; sudo kill -9 `sudo lsof -t -i:8551`; yarn test:contracts
+```
