@@ -1,5 +1,3 @@
-# Origin Deployment
-
 ## Prerequisites 
 
 Machine should have at least following resources available:
@@ -34,9 +32,9 @@ yarn build
 ```
 
 ## 0. Preparation
-Create a `.env` file in the root of the monorepo and set all the necessary variables.
+- Install **Postgres** and create a clean new database named `origin`. Make sure that you have a user named `postgres` with a password `postgres`.
+- Make sure you have created a `.env` file in the root of the monorepo and that all necessary variables are set. Use [.env.example](https://github.com/energywebfoundation/origin/blob/master/.env.example) as an example of how the `.env` file should look.
 
-You can find an example here: [.env.example](https://github.com/energywebfoundation/origin/blob/master/.env.example)
 
 1. Set `WEB3` to the Web3.js provider URL (RPC Server).
 2. Set `BACKEND_URL` to **HOST:3030**.
@@ -51,20 +49,22 @@ If you plan to use `localhost:8545` or any local blockchain (instead of Volta RP
 yarn run:ganache
 ```
 
-## 2. Backend
+## 2. Migrations
+```
+yarn migrate:demo
+```
+_Note: This will overwrite any DB changes you have and deploy new smart contracts. If you're using it in a production environment, run this instead:_
+```
+yarn migrate:prod
+```
+
+## 3. Backend
 
 ```
 yarn run:backend
 ```
 
 From now on API should be running on following address: **HOST:3030**
-
-## 3. Demo - contracts deployment
-
-Deploy contracts:
-```
-yarn run:demo
-```
 
 ## 4. Frontend
 
@@ -91,22 +91,6 @@ Set `ENERGY_API_BASE_URL="http://localhost:3031"` in `.env`.
 Start simulator:
 ```
 yarn run:simulator
-```
-
-## 6. Event listener
-
-Set the optional variables from [.env.example](https://github.com/energywebfoundation/origin/blob/master/.env.example) to your `.env` file.
-
-Start:
-
-```
-yarn run:event-listener
-```
-
-## 7. Market matcher
-
-```
-yarn run:matcher
 ```
 
 ## Remark on updating Docker containers
