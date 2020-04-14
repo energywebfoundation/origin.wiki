@@ -29,3 +29,4 @@ Please check out our [repository](https://github.com/energywebfoundation/origin)
 ### Understanding Origin
 - [Architecture](https://github.com/energywebfoundation/origin/wiki/Architecture)
 - [User Roles](https://github.com/energywebfoundation/origin/wiki/User-Roles)
+- [External Device IDs](https://github.com/energywebfoundation/origin/wiki/External-Device-IDs)
