@@ -15,8 +15,11 @@ It is not recommended to use black or white color for this variable, because all
 
 ### Locally: 
 1. In component get configuration using hook `useOriginConfiguration()`.
-2. Get the color you want to adjust, example: `const originBgColor = configuration?.styleConfig?.MAIN_BACKGROUND_COLOR`.
-3. Lighten or darken the original color using `LightenColor(color, percent)` from `origin-ui-core` package. For lighten use positive percentage, for darken use negative percentage.
+2. Get the color you want to adjust, example:
+```
+const originBgColor = configuration?.styleConfig?.MAIN_BACKGROUND_COLOR`
+```
+3. Lighten or darken the original color using `LightenColor(color, percent)` from `origin-ui-core` package.<br> For lighten use positive percentage, for darken use negative percentage.
 5. Apply new color to your component.
 
 ### Throughout application:
